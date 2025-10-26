@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="BankLoanManagement" default="deploy" basedir=".">
+    
+    <property name="src.dir" value="src"/>
+    <property name="web.dir" value="WebContent"/>
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="tomcat.webapps" value="C:/apache-tomcat-10.1.26/webapps"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="prepare">
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="copy-web" depends="prepare">
+        <copy todir="${build.dir}">
+            <fileset dir="${web.dir}"/>
+        </copy>
+    </target>
+
+    <target name="build-war" depends="copy-web">
+        <war destfile="${dist.dir}/BankLoanManagement.war" webxml="${web.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.dir}"/>
+        </war>
+    </target>
+
+    <target name="deploy" depends="build-war">
+        <copy file="${dist.dir}/BankLoanManagement.war" todir="${tomcat.webapps}"/>
+    </target>
+
+</project>
